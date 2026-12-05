@@ -58,6 +58,30 @@ fun SettingsScreensaverScreen() {
 		}
 
 		item {
+			var showClock by rememberPreference(userPreferences, UserPreferences.screensaverShowClock)
+
+			ListButton(
+				headingContent = { Text(stringResource(R.string.pref_screensaver_show_clock)) },
+				trailingContent = { Checkbox(checked = showClock) },
+				captionContent = { Text(stringResource(R.string.pref_screensaver_show_clock_description)) },
+				onClick = { showClock = !showClock },
+				modifier = Modifier.focusKey("screensaver_show_clock")
+			)
+		}
+
+		item {
+			var oledProtection by rememberPreference(userPreferences, UserPreferences.screensaverOledProtection)
+
+			ListButton(
+				headingContent = { Text(stringResource(R.string.pref_screensaver_oled_protection)) },
+				trailingContent = { Checkbox(checked = oledProtection) },
+				captionContent = { Text(stringResource(R.string.pref_screensaver_oled_protection_description)) },
+				onClick = { oledProtection = !oledProtection },
+				modifier = Modifier.focusKey("screensaver_oled_protection")
+			)
+		}
+
+		item {
 			var screensaverAgeRatingRequired by rememberPreference(userPreferences, UserPreferences.screensaverAgeRatingRequired)
 
 			ListButton(

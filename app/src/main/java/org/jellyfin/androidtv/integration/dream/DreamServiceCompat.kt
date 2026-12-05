@@ -40,13 +40,17 @@ abstract class DreamServiceCompat : DreamService(), SavedStateRegistryOwner, Vie
 	override fun onDreamingStarted() {
 		super.onDreamingStarted()
 
-		lifecycleRegistry.currentState = Lifecycle.State.STARTED
+		lifecycleRegistry.setDreaming(true)
 	}
 
 	override fun onDreamingStopped() {
 		super.onDreamingStopped()
 
-		lifecycleRegistry.currentState = Lifecycle.State.CREATED
+		lifecycleRegistry.setDreaming(false)
+	}
+
+	override fun onDestroy() {
+		lifecycleRegistry.destroyDream(viewModelStore) { super.onDestroy() }
 	}
 
 	fun setContent(content: @Composable () -> Unit) {
@@ -64,5 +68,21 @@ abstract class DreamServiceCompat : DreamService(), SavedStateRegistryOwner, Vie
 
 		// Set content view
 		setContentView(view)
+	}
+}
+
+internal fun LifecycleRegistry.destroyDream(viewModelStore: ViewModelStore, detach: () -> Unit) {
+	try {
+		// The platform may deliver onDreamingStopped() during detach.
+		detach()
+	} finally {
+		currentState = Lifecycle.State.DESTROYED
+		viewModelStore.clear()
+	}
+}
+
+internal fun LifecycleRegistry.setDreaming(dreaming: Boolean) {
+	if (currentState != Lifecycle.State.DESTROYED) {
+		currentState = if (dreaming) Lifecycle.State.STARTED else Lifecycle.State.CREATED
 	}
 }

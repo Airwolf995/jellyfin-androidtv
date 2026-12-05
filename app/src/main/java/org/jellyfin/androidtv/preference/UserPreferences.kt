@@ -257,6 +257,9 @@ class UserPreferences(context: Context) : SharedPreferenceStore(
 		 */
 		var screensaverInAppTimeout = longPreference("screensaver_inapp_timeout", 5.minutes.inWholeMilliseconds)
 
+		val screensaverShowClock = booleanPreference("screensaver_show_clock", true)
+		val screensaverOledProtection = booleanPreference("screensaver_oled_protection", false)
+
 		/**
 		 * Age rating used to filter items in the screensaver. Use -1 to disable (omits parameter from requests).
 		 */

@@ -1,8 +1,6 @@
 package org.jellyfin.androidtv.integration.dream.composable
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
+import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -12,20 +10,28 @@ import org.jellyfin.androidtv.ui.composable.modifier.overscan
 import org.jellyfin.androidtv.ui.shared.toolbar.ToolbarClock
 
 @Composable
-fun DreamHeader(
-	showClock: Boolean,
-) = Box(
-	modifier = Modifier
-		.fillMaxWidth()
-		.overscan(),
+internal fun DreamHeader(
+	protection: DreamOledProtection?,
+	fixedPosition: DreamOledPosition? = null,
+	nowPlaying: Boolean = false,
+	foreground: AnimatedVisibilityScope? = null,
 ) {
-	// Clock
-	AnimatedVisibility(
-		visible = showClock,
-		enter = fadeIn(),
-		exit = fadeOut(),
+	if (protection != null) {
+		DreamOverlay(
+			protection = protection,
+			region = if (nowPlaying) DreamOledRegion.MUSIC_CLOCK else DreamOledRegion.CLOCK,
+			fixedPosition = fixedPosition,
+		) { modifier ->
+			ToolbarClock(modifier.dreamForeground(foreground), autoSize = dreamOledTextAutoSize(20))
+		}
+		return
+	}
+
+	Box(
 		modifier = Modifier
-			.align(Alignment.TopEnd),
+			.fillMaxWidth()
+			.overscan(),
+		contentAlignment = Alignment.TopEnd,
 	) {
 		ToolbarClock()
 	}

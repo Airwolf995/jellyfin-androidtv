@@ -52,6 +52,6 @@ fun InAppScreensaver() {
 				false
 			}
 	) {
-		DreamHost()
+		DreamHost(active = visible)
 	}
 }

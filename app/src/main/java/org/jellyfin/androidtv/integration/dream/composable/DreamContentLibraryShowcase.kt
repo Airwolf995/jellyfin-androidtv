@@ -1,5 +1,6 @@
 package org.jellyfin.androidtv.integration.dream.composable
 
+import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -13,6 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jellyfin.androidtv.integration.dream.model.DreamContent
@@ -21,8 +23,11 @@ import org.jellyfin.androidtv.ui.composable.ZoomBox
 import org.jellyfin.androidtv.ui.composable.modifier.overscan
 
 @Composable
-fun DreamContentLibraryShowcase(
+internal fun DreamContentLibraryShowcase(
 	content: DreamContent.LibraryShowcase,
+	protection: DreamOledProtection?,
+	position: DreamOledPosition?,
+	foreground: AnimatedVisibilityScope?,
 ) = Box(
 	modifier = Modifier.fillMaxSize(),
 ) {
@@ -45,31 +50,36 @@ fun DreamContentLibraryShowcase(
 	}
 
 	// Overlay
-	Row(
-		modifier = Modifier
-			.align(Alignment.BottomStart)
-			.overscan(),
-	) {
-		if (content.logo != null) {
-			BoxWithConstraints {
-				Image(
-					bitmap = content.logo.asImageBitmap(),
-					contentDescription = content.item.name,
-					modifier = Modifier
-						.sizeIn(
-							maxWidth = maxWidth * 0.35f,
-							maxHeight = 75.dp
-						)
+	DreamOverlay(
+		protection = protection,
+		region = DreamOledRegion.LIBRARY_TITLE,
+		modifier = if (protection == null) Modifier.align(Alignment.BottomStart).overscan() else Modifier,
+		fixedPosition = position,
+	) { modifier ->
+		Row(modifier = modifier.dreamForeground(foreground)) {
+			if (content.logo != null) {
+				BoxWithConstraints {
+					Image(
+						bitmap = content.logo.asImageBitmap(),
+						contentDescription = content.item.name,
+						modifier = Modifier
+							.sizeIn(
+								maxWidth = maxWidth * if (protection == null) 0.35f else 0.5f,
+								maxHeight = 75.dp
+							)
+					)
+				}
+			} else {
+				Text(
+					text = content.item.name.orEmpty(),
+					style = TextStyle(
+						color = Color.White,
+						fontSize = 32.sp
+					),
+					overflow = if (protection == null) TextOverflow.Clip else TextOverflow.Ellipsis,
+					autoSize = protection?.let { dreamOledTextAutoSize(32) },
 				)
 			}
-		} else {
-			Text(
-				text = content.item.name.orEmpty(),
-				style = TextStyle(
-					color = Color.White,
-					fontSize = 32.sp
-				),
-			)
 		}
 	}
 }

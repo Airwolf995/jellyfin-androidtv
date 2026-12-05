@@ -2,6 +2,7 @@ package org.jellyfin.androidtv.ui.base
 
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
@@ -40,7 +41,8 @@ fun Text(
 	maxLines: Int = Int.MAX_VALUE,
 	minLines: Int = 1,
 	onTextLayout: (TextLayoutResult) -> Unit = {},
-	style: TextStyle = LocalTextStyle.current
+	style: TextStyle = LocalTextStyle.current,
+	autoSize: TextAutoSize? = null,
 ) {
 	val textColor = color.takeOrElse { style.color.takeOrElse { Color.Black } }
 
@@ -62,7 +64,8 @@ fun Text(
 		overflow = overflow,
 		softWrap = softWrap,
 		maxLines = maxLines,
-		minLines = minLines
+		minLines = minLines,
+		autoSize = autoSize,
 	)
 }
 

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -15,6 +16,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jellyfin.androidtv.R
@@ -52,6 +54,7 @@ fun Toolbar(
 @Composable
 fun ToolbarClock(
 	modifier: Modifier = Modifier,
+	autoSize: TextAutoSize? = null,
 ) {
 	val currentTime by rememberCurrentTime()
 	Text(
@@ -59,6 +62,8 @@ fun ToolbarClock(
 		fontSize = 20.sp,
 		color = Color.White,
 		modifier = modifier,
+		overflow = if (autoSize == null) TextOverflow.Clip else TextOverflow.Ellipsis,
+		autoSize = autoSize,
 	)
 }
 
